@@ -33,15 +33,23 @@ export class DOMHandler {
             divSplitter2.appendChild(deleteBtn);
             container.appendChild(divSplitter2);
             DOM.contents.appendChild(container);
+            // check the right boxes
+            if (object.checklist === true) {
+                checkbox.checked = true;
+                myTitle.style.textDecoration = "line-through";
+                myTitle.style.color = "grey";
+            }
             checkbox.addEventListener("click", (e) => {
                 if (checkbox.checked) {
                     const titleContainer = e.target.parentElement.querySelector(".titleElement");
                     titleContainer.style.textDecoration = "line-through";
                     titleContainer.style.color = "grey";
+                    myTodoList.checkTodoItem(e.target.id, true);
                 } else if (!checkbox.checked) {
                     const titleContainer = e.target.parentElement.querySelector(".titleElement");
                     titleContainer.style.textDecoration = "none";
                     titleContainer.style.color = "black";
+                    myTodoList.checkTodoItem(e.target.id, false);
                 }
             });
             deleteBtn.addEventListener("click", (e) => {

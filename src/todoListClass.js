@@ -79,13 +79,16 @@ export class todoListClass {
             }
         }
     }
-    /*checkTodoItem (id) {
+    checkTodoItem (id, checked) {
         for (let i = 0; i < this.todoItems.length; i++) {
-            if (this.todoItems[i].id === id) {
-                this.todoItems[i]
+            if (this.todoItems[i].id === id && checked === true) {
+                this.todoItems[i].checklist = true;
+            } else if (this.todoItems[i].id === id && checked === false) {
+                this.todoItems[i].checklist = false;
             }
+
         }
-    }*/
+    }
     showTodoItems () {
         return this.todoItems;
     }
