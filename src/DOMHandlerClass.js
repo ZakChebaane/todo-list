@@ -19,11 +19,13 @@ export class DOMHandler {
             deleteBtn.dataset.id = object.id;
             detailsBtn.dataset.id = object.id;
             checkbox.type = "checkbox";
+            checkbox.id = object.id;
             divSplitter2.appendChild(detailsBtn);
             checkbox.classList = "todo-checkbox";
             container.classList = "todo-list-element";
             divSplitter1.classList = "divSplitter1";
             divSplitter2.classList = "divSplitter2";
+            myTitle.classList = "titleElement"
             myTitle.textContent = object.title;
             divSplitter1.appendChild(checkbox);
             divSplitter1.appendChild(myTitle);
@@ -31,6 +33,17 @@ export class DOMHandler {
             divSplitter2.appendChild(deleteBtn);
             container.appendChild(divSplitter2);
             DOM.contents.appendChild(container);
+            checkbox.addEventListener("click", (e) => {
+                if (checkbox.checked) {
+                    const titleContainer = e.target.parentElement.querySelector(".titleElement");
+                    titleContainer.style.textDecoration = "line-through";
+                    titleContainer.style.color = "grey";
+                } else if (!checkbox.checked) {
+                    const titleContainer = e.target.parentElement.querySelector(".titleElement");
+                    titleContainer.style.textDecoration = "none";
+                    titleContainer.style.color = "black";
+                }
+            });
             deleteBtn.addEventListener("click", (e) => {
                 myTodoList.removeTodoItem(deleteBtn.dataset.id);
                 this.updateContent();

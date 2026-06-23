@@ -15,4 +15,5 @@ export const DOM = {
     priority : document.getElementById("priority-todo"),
     detailsModal : document.getElementById("detailsModal"),
     detailsModalDiv : document.getElementById("detailsContainer"),
+    todoCheckbox : document.querySelector(".todo-checkbox"),
 }

@@ -18,7 +18,5 @@ DOM.closeBtn.addEventListener("click", (e) => {
     DOM.form.reset();
     DOM.modal.close();
 });
-// remove later -- ONLY FOR TESTING
-DOM.contents.addEventListener("dblclick", (e) => {
-    myTodoList.showTodoItems();
-})
+// if checklist is clicked, check checked status, if active then strikethrough, if not remove strikethrough
+// TODO -> make checkbox memory + add strikethrough for checked list items
