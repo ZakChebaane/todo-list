@@ -1,8 +1,10 @@
 import {todoItem} from "./todoItemClass.js";
 import {DOM} from "./DOMDictionary.js";
+import {myDOMHandler} from "./script.js";
 
 export class todoListClass {
     constructor() {
+        this.page = "home";
         this.todoItems = [
             new todoItem(
                 "Buy Groceries",
@@ -87,6 +89,14 @@ export class todoListClass {
                 this.todoItems[i].checklist = false;
             }
 
+        }
+    }
+    setNewPage (page) {
+        this.page = page;
+    }
+    openPage () {
+        if (this.page === "home") {
+            myDOMHandler.updateContent();
         }
     }
     showTodoItems () {

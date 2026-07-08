@@ -29,6 +29,7 @@ ul {
     gap: 1%;
     height: 100%;
     padding-top: 5%;
+    position: relative;
 }
 li {
     border-radius: 5px;
@@ -162,4 +163,10 @@ dialog div {
 #detailsContainer {
     display: flex;
     flex-direction: column;
+}
+#addProject {
+    position: absolute;
+    bottom: 3%;
+    left: auto;
+    right: auto;
 }

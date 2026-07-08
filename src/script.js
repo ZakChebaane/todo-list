@@ -5,7 +5,8 @@ import {todoItem} from "./todoItemClass.js";
 import {DOMHandler} from "./DOMHandlerClass.js";
 
 export const myTodoList = new todoListClass();
-const myDOMHandler = new DOMHandler();
+export const myDOMHandler = new DOMHandler();
+myTodoList.openPage();
 DOM.addTaskBtn.addEventListener("click", (e) => {
     DOM.modal.showModal();
 });
@@ -18,5 +19,3 @@ DOM.closeBtn.addEventListener("click", (e) => {
     DOM.form.reset();
     DOM.modal.close();
 });
-// if checklist is clicked, check checked status, if active then strikethrough, if not remove strikethrough
-// TODO -> make checkbox memory + add strikethrough for checked list items

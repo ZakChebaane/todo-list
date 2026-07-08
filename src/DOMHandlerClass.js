@@ -2,7 +2,7 @@ import {DOM} from "./DOMDictionary.js";
 import {myTodoList} from "./script.js";
 
 export class DOMHandler {
-    updateContent (todoItems) {
+    updateContent () {
         DOM.contents.textContent = "";
         myTodoList.todoItems.forEach((object) => {
             const container = document.createElement("div");
@@ -33,6 +33,10 @@ export class DOMHandler {
             divSplitter2.appendChild(deleteBtn);
             container.appendChild(divSplitter2);
             DOM.contents.appendChild(container);
+            // Select correct sidebar element
+            if (myTodoList.page === "home") {
+                DOM.homeBtn.style.fontWeight = "bold"
+            }
             // check the right boxes
             if (object.checklist === true) {
                 checkbox.checked = true;
