@@ -19,3 +19,11 @@ DOM.closeBtn.addEventListener("click", (e) => {
     DOM.form.reset();
     DOM.modal.close();
 });
+DOM.addProjectBtn.addEventListener("click", (e) => {
+    DOM.addProjectModal.showModal();
+    console.log("work");
+});
+DOM.addProjectClose.addEventListener("click", (e) => {
+    //reset form
+    DOM.addProjectModal.close();
+});

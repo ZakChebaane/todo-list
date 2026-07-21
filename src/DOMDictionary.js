@@ -16,4 +16,8 @@ export const DOM = {
     detailsModal : document.getElementById("detailsModal"),
     detailsModalDiv : document.getElementById("detailsContainer"),
     todoCheckbox : document.querySelector(".todo-checkbox"),
+    addProjectBtn : document.getElementById("addProject"),
+    addProjectModal : document.getElementById("addProjectModal"),
+    addProjectClose : document.getElementById("closeProjectModal"),
+    addProjectSubmit : document.getElementById("addProject-submit-btn"),
 }
