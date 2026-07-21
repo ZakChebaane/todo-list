@@ -58,6 +58,9 @@ li:hover {
     grid-column: 1 / 2;
     background-color: #BFBDC1;
     border-radius: 0 8px 8px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 #content {
     grid-row: 2 / 3;
@@ -165,8 +168,11 @@ dialog div {
     flex-direction: column;
 }
 #addProject {
-    position: absolute;
-    bottom: 3%;
-    left: auto;
-    right: auto;
+    margin: 5px 10px;
+    border-radius: 5px;
+    background-color: #b0b0b4;
+    border: 1px solid grey;
+}
+#addProject:hover {
+    background-color: #a1a1a4;
 }
