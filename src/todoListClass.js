@@ -4,7 +4,8 @@ import {myDOMHandler} from "./script.js";
 
 export class todoListClass {
     constructor() {
-        this.page = "home";
+        this.page = "Home";
+        this.projects = ["Home"];
         this.todoItems = [
             new todoItem(
                 "Buy Groceries",
@@ -68,6 +69,9 @@ export class todoListClass {
             ),
         ];
     }
+    addProject (projectName) {
+        this.projects.push(projectName);
+    }
     addTodoItems () {
         const newTodoItem = new todoItem(DOM.titleInput.value, DOM.descInput.value, DOM.dueDate.value, DOM.priority.value);
         DOM.form.reset();
@@ -95,7 +99,7 @@ export class todoListClass {
         this.page = page;
     }
     openPage () {
-        if (this.page === "home") {
+        if (this.page === "Home") {
             myDOMHandler.updateContent();
         }
     }

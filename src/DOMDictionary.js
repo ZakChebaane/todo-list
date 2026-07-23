@@ -20,4 +20,5 @@ export const DOM = {
     addProjectModal : document.getElementById("addProjectModal"),
     addProjectClose : document.getElementById("closeProjectModal"),
     addProjectSubmit : document.getElementById("addProject-submit-btn"),
+    projectsList : document.getElementById("projectsList"),
 }

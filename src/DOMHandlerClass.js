@@ -1,5 +1,5 @@
 import {DOM} from "./DOMDictionary.js";
-import {myTodoList} from "./script.js";
+import {myDOMHandler, myTodoList} from "./script.js";
 
 export class DOMHandler {
     updateContent () {
@@ -34,8 +34,8 @@ export class DOMHandler {
             container.appendChild(divSplitter2);
             DOM.contents.appendChild(container);
             // Select correct sidebar element
-            if (myTodoList.page === "home") {
-                DOM.homeBtn.style.fontWeight = "bold"
+            if (myTodoList.page === "Home") {
+                DOM.homeBtn.style.fontStyle = "italic"
             }
             // check the right boxes
             if (object.checklist === true) {
@@ -64,6 +64,19 @@ export class DOMHandler {
                 this.openDetailsModal(detailsBtn.dataset.id);
             });
         });
+    }
+    updateSidebar () {
+        DOM.projectsList.textContent = "";
+        const tempProjects = myTodoList.projects;
+        for (let i = 1; i < tempProjects.length; i++) {
+            const newProject = document.createElement("li");
+            newProject.textContent = tempProjects[i];
+            DOM.projectsList.appendChild(newProject);
+            newProject.addEventListener("click", (e) => {
+                myTodoList.setNewPage(tempProjects[i]);
+                myDOMHandler.updateContent();
+            });
+        }
     }
     openDetailsModal (objectID) {
         let objectIndex;

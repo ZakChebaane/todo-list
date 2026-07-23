@@ -7,6 +7,13 @@ import {DOMHandler} from "./DOMHandlerClass.js";
 export const myTodoList = new todoListClass();
 export const myDOMHandler = new DOMHandler();
 myTodoList.openPage();
+
+// add test projects
+myTodoList.addProject("Daily");
+myTodoList.addProject("Work");
+myTodoList.addProject("Important");
+myDOMHandler.updateSidebar();
+
 DOM.addTaskBtn.addEventListener("click", (e) => {
     DOM.modal.showModal();
 });
@@ -21,7 +28,6 @@ DOM.closeBtn.addEventListener("click", (e) => {
 });
 DOM.addProjectBtn.addEventListener("click", (e) => {
     DOM.addProjectModal.showModal();
-    console.log("work");
 });
 DOM.addProjectClose.addEventListener("click", (e) => {
     //reset form

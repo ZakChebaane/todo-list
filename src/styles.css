@@ -176,3 +176,15 @@ dialog div {
 #addProject:hover {
     background-color: #a1a1a4;
 }
+#projectDiv {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+#projects {
+    display: flex;
+    flex-direction: column;
+}
+#projects li {
+    margin-left: 20px;
+}
