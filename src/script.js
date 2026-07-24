@@ -19,7 +19,7 @@ DOM.addTaskBtn.addEventListener("click", (e) => {
 });
 DOM.submitBtn.addEventListener("click", (e) => {
     e.preventDefault();
-    myTodoList.addTodoItems();
+    myTodoList.addTodoItems("Home");
     myDOMHandler.updateContent("Home");
 });
 DOM.closeBtn.addEventListener("click", (e) => {

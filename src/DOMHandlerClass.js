@@ -4,7 +4,7 @@ import {myDOMHandler, myTodoList} from "./script.js";
 export class DOMHandler {
     updateContent (page) {
         DOM.contents.textContent = "";
-        console.log(myTodoList.projects[0].todoItems);
+        //console.log(myTodoList.projects[0].todoItems);
         // find page number
         let pageNumber;
         for (let i = 0; i < myTodoList.projects.length; i++) {
@@ -66,7 +66,7 @@ export class DOMHandler {
                 }
             });
             deleteBtn.addEventListener("click", (e) => {
-                myTodoList.removeTodoItem(deleteBtn.dataset.id);
+                myTodoList.removeTodoItem(deleteBtn.dataset.id, "Home");
                 this.updateContent("Home");
             });
             detailsBtn.addEventListener("click", (e) => {

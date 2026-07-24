@@ -1,6 +1,6 @@
 import {todoItem} from "./todoItemClass.js";
 import {DOM} from "./DOMDictionary.js";
-import {myDOMHandler} from "./script.js";
+import {myDOMHandler, myTodoList} from "./script.js";
 
 export class todoListClass {
     constructor() {
@@ -84,19 +84,27 @@ export class todoListClass {
         );
     }
     addTodoItems (page) {
+        let pageNumber;
+        for (let i = 0; i < myTodoList.projects.length; i++) {
+            if (myTodoList.projects[i].name === page) {
+                pageNumber = i;
+            }
+        }
         const newTodoItem = new todoItem(DOM.titleInput.value, DOM.descInput.value, DOM.dueDate.value, DOM.priority.value);
         DOM.form.reset();
         DOM.modal.close();
-        if (this.projects.page.name === page) {
-            this.projects.page.todoItems.push(newTodoItem);
-        } else {
-            console.error("ERROR: Page name does not match (ln94, todoListClass.js)");
-        }
+        myTodoList.projects[pageNumber].todoItems.push(newTodoItem);
     }
     removeTodoItem (objectID, page) {
-        for (let i = 0; i < this.projects.page.todoItems.length; i++) {
-            if (this.projects.page.todoItems[i].id === objectID) {
-                this.projects.page.todoItems[i].splice(i, 1);
+        let pageNumber;
+        for (let i = 0; i < myTodoList.projects.length; i++) {
+            if (myTodoList.projects[i].name === page) {
+                pageNumber = i;
+            }
+        }
+        for (let i = 0; i < myTodoList.projects[pageNumber].todoItems.length; i++) {
+            if (myTodoList.projects[pageNumber].todoItems[i].id === objectID) {
+                myTodoList.projects[pageNumber].todoItems.splice(i, 1);
             }
         }
     }
