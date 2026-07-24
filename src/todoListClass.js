@@ -108,18 +108,21 @@ export class todoListClass {
             }
         }
     }
-    /*
-    checkTodoItem (id, checked) {
-        for (let i = 0; i < this.todoItems.length; i++) {
-            if (this.todoItems[i].id === id && checked === true) {
-                this.todoItems[i].checklist = true;
-            } else if (this.todoItems[i].id === id && checked === false) {
-                this.todoItems[i].checklist = false;
+    checkTodoItem (id, checked, page) {
+        let pageNumber;
+        for (let i = 0; i < myTodoList.projects.length; i++) {
+            if (myTodoList.projects[i].name === page) {
+                pageNumber = i;
             }
-
+        }
+        for (let i = 0; i < myTodoList.projects[pageNumber].todoItems.length; i++) {
+            if (myTodoList.projects[pageNumber].todoItems[i].id === id && checked === true) {
+                myTodoList.projects[pageNumber].todoItems[i].checklist = true;
+            } else if (myTodoList.projects[pageNumber].todoItems[i].id === id && checked === false) {
+                myTodoList.projects[pageNumber].todoItems[i].checklist = false;
+            }
         }
     }
-     */
     setNewPage (page) {
         this.page = page;
     }

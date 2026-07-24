@@ -57,12 +57,12 @@ export class DOMHandler {
                     const titleContainer = e.target.parentElement.querySelector(".titleElement");
                     titleContainer.style.textDecoration = "line-through";
                     titleContainer.style.color = "grey";
-                    //myTodoList.checkTodoItem(e.target.id, true);
+                    myTodoList.checkTodoItem(e.target.id, true, "Home");
                 } else if (!checkbox.checked) {
                     const titleContainer = e.target.parentElement.querySelector(".titleElement");
                     titleContainer.style.textDecoration = "none";
                     titleContainer.style.color = "black";
-                    //myTodoList.checkTodoItem(e.target.id, false);
+                    myTodoList.checkTodoItem(e.target.id, false, "Home");
                 }
             });
             deleteBtn.addEventListener("click", (e) => {
