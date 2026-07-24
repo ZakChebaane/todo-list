@@ -21,4 +21,6 @@ export const DOM = {
     addProjectClose : document.getElementById("closeProjectModal"),
     addProjectSubmit : document.getElementById("addProject-submit-btn"),
     projectsList : document.getElementById("projectsList"),
+    addProjectInput : document.getElementById("addProject-name-todo"),
+    addProjectForm : document.getElementById("addProjectForm"),
 }

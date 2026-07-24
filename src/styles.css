@@ -184,6 +184,7 @@ dialog div {
 #projects {
     display: flex;
     flex-direction: column;
+    padding: 20px;
 }
 #projects li {
     margin-left: 20px;

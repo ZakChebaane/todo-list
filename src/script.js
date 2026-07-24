@@ -31,5 +31,11 @@ DOM.addProjectBtn.addEventListener("click", (e) => {
 });
 DOM.addProjectClose.addEventListener("click", (e) => {
     //reset form
+    DOM.addProjectForm.reset();
     DOM.addProjectModal.close();
+});
+DOM.addProjectSubmit.addEventListener("click", (e) => {
+    myTodoList.addProject(DOM.addProjectInput.value);
+    myDOMHandler.updateSidebar();
+    DOM.addProjectForm.reset();
 });
