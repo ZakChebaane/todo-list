@@ -43,9 +43,9 @@ export class DOMHandler {
             container.appendChild(divSplitter2);
             DOM.contents.appendChild(container);
             // Select correct sidebar element
-            if (myTodoList.page === "Home") {
+            /*if (myTodoList.page === "Home") {
                 DOM.homeBtn.style.fontStyle = "italic"
-            }
+            }*/
             // check the right boxes
             if (object.checklist === true) {
                 checkbox.checked = true;
@@ -57,33 +57,34 @@ export class DOMHandler {
                     const titleContainer = e.target.parentElement.querySelector(".titleElement");
                     titleContainer.style.textDecoration = "line-through";
                     titleContainer.style.color = "grey";
-                    myTodoList.checkTodoItem(e.target.id, true, "Home");
+                    myTodoList.checkTodoItem(e.target.id, true, myTodoList.getPage());
                 } else if (!checkbox.checked) {
                     const titleContainer = e.target.parentElement.querySelector(".titleElement");
                     titleContainer.style.textDecoration = "none";
                     titleContainer.style.color = "black";
-                    myTodoList.checkTodoItem(e.target.id, false, "Home");
+                    myTodoList.checkTodoItem(e.target.id, false, myTodoList.getPage());
                 }
             });
             deleteBtn.addEventListener("click", (e) => {
-                myTodoList.removeTodoItem(deleteBtn.dataset.id, "Home");
-                this.updateContent("Home");
+                myTodoList.removeTodoItem(deleteBtn.dataset.id, myTodoList.getPage());
+                this.updateContent(myTodoList.getPage());
             });
             detailsBtn.addEventListener("click", (e) => {
-                this.openDetailsModal(detailsBtn.dataset.id, "Home");
+                this.openDetailsModal(detailsBtn.dataset.id, myTodoList.getPage());
             });
         });
     }
     updateSidebar () {
         DOM.projectsList.textContent = "";
         const tempProjects = myTodoList.projects;
-        for (let i = 1; i < tempProjects.length; i++) {
+        for (let i = 0; i < tempProjects.length; i++) {
             const newProject = document.createElement("li");
             newProject.textContent = tempProjects[i].name;
             DOM.projectsList.appendChild(newProject);
             newProject.addEventListener("click", (e) => {
                 myTodoList.setNewPage(tempProjects[i].name);
-                myDOMHandler.updateContent("Home");
+                console.log(tempProjects[i].name);
+                myDOMHandler.updateContent(myTodoList.getPage());
             });
         }
     }

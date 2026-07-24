@@ -19,8 +19,8 @@ DOM.addTaskBtn.addEventListener("click", (e) => {
 });
 DOM.submitBtn.addEventListener("click", (e) => {
     e.preventDefault();
-    myTodoList.addTodoItems("Home");
-    myDOMHandler.updateContent("Home");
+    myTodoList.addTodoItems(myTodoList.getPage());
+    myDOMHandler.updateContent(myTodoList.getPage());
 });
 DOM.closeBtn.addEventListener("click", (e) => {
     DOM.form.reset();

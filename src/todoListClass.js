@@ -134,4 +134,7 @@ export class todoListClass {
     showTodoItems () {
         return this.projects;
     }
+    getPage () {
+        return this.page;
+    }
 }
