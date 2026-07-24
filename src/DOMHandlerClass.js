@@ -2,9 +2,18 @@ import {DOM} from "./DOMDictionary.js";
 import {myDOMHandler, myTodoList} from "./script.js";
 
 export class DOMHandler {
-    updateContent () {
+    updateContent (page) {
         DOM.contents.textContent = "";
-        myTodoList.todoItems.forEach((object) => {
+        console.log(myTodoList.projects[0].todoItems);
+        // find page number
+        let pageNumber;
+        for (let i = 0; i < myTodoList.projects.length; i++) {
+            if (myTodoList.projects[i].name === page) {
+                pageNumber = i;
+            }
+        }
+
+        myTodoList.projects[pageNumber].todoItems.forEach((object) => {
             const container = document.createElement("div");
             const myTitle = document.createElement("div");
             const checkbox = document.createElement("input");
@@ -48,20 +57,20 @@ export class DOMHandler {
                     const titleContainer = e.target.parentElement.querySelector(".titleElement");
                     titleContainer.style.textDecoration = "line-through";
                     titleContainer.style.color = "grey";
-                    myTodoList.checkTodoItem(e.target.id, true);
+                    //myTodoList.checkTodoItem(e.target.id, true);
                 } else if (!checkbox.checked) {
                     const titleContainer = e.target.parentElement.querySelector(".titleElement");
                     titleContainer.style.textDecoration = "none";
                     titleContainer.style.color = "black";
-                    myTodoList.checkTodoItem(e.target.id, false);
+                    //myTodoList.checkTodoItem(e.target.id, false);
                 }
             });
             deleteBtn.addEventListener("click", (e) => {
                 myTodoList.removeTodoItem(deleteBtn.dataset.id);
-                this.updateContent();
+                this.updateContent("Home");
             });
             detailsBtn.addEventListener("click", (e) => {
-                this.openDetailsModal(detailsBtn.dataset.id);
+                this.openDetailsModal(detailsBtn.dataset.id, "Home");
             });
         });
     }
@@ -70,19 +79,25 @@ export class DOMHandler {
         const tempProjects = myTodoList.projects;
         for (let i = 1; i < tempProjects.length; i++) {
             const newProject = document.createElement("li");
-            newProject.textContent = tempProjects[i];
+            newProject.textContent = tempProjects[i].name;
             DOM.projectsList.appendChild(newProject);
             newProject.addEventListener("click", (e) => {
-                myTodoList.setNewPage(tempProjects[i]);
-                myDOMHandler.updateContent();
+                myTodoList.setNewPage(tempProjects[i].name);
+                myDOMHandler.updateContent("Home");
             });
         }
     }
-    openDetailsModal (objectID) {
+    openDetailsModal (objectID, page) {
         let objectIndex;
         DOM.detailsModalDiv.textContent = "";
-        for (let i = 0; i < myTodoList.todoItems.length; i++) {
-            if (myTodoList.todoItems[i].id === objectID) {
+        let pageNumber;
+        for (let i = 0; i < myTodoList.projects.length; i++) {
+            if (myTodoList.projects[i].name === page) {
+                pageNumber = i;
+            }
+        }
+        for (let i = 0; i < myTodoList.projects[pageNumber].todoItems.length; i++) {
+            if (myTodoList.projects[pageNumber].todoItems[i].id === objectID) {
                 objectIndex = i;
             }
         }
@@ -95,10 +110,10 @@ export class DOMHandler {
         const descDiv = document.createElement("div");
         const dataDiv = document.createElement("div");
         const priorityDiv = document.createElement("div");
-        titleDiv.textContent = myTodoList.todoItems[objectIndex].title;
-        descDiv.textContent = myTodoList.todoItems[objectIndex].description;
-        dataDiv.textContent = myTodoList.todoItems[objectIndex].dueDate;
-        priorityDiv.textContent = myTodoList.todoItems[objectIndex].priority;
+        titleDiv.textContent = myTodoList.projects[pageNumber].todoItems[objectIndex].title;
+        descDiv.textContent = myTodoList.projects[pageNumber].todoItems[objectIndex].description;
+        dataDiv.textContent = myTodoList.projects[pageNumber].todoItems[objectIndex].dueDate;
+        priorityDiv.textContent = myTodoList.projects[pageNumber].todoItems[objectIndex].priority;
         DOM.detailsModalDiv.appendChild(titleDiv);
         DOM.detailsModalDiv.appendChild(descDiv);
         DOM.detailsModalDiv.appendChild(dataDiv);

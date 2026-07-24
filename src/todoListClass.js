@@ -5,86 +5,102 @@ import {myDOMHandler} from "./script.js";
 export class todoListClass {
     constructor() {
         this.page = "Home";
-        this.projects = ["Home"];
-        this.todoItems = [
-            new todoItem(
-                "Buy Groceries",
-                "Pick up milk, eggs, whole wheat bread, chicken breasts, and avocados.",
-                "2026-06-22",
-                "High"
-            ),
-            new todoItem(
-                "Schedule Dental Appointment",
-                "Call Dr. Smith's office for the routine 6-month cleaning and checkup.",
-                "2026-06-25",
-                "Medium"
-            ),
-            new todoItem(
-                "Car Oil Change",
-                "Take the car to the local service center. Check tire pressure too.",
-                "2026-07-02",
-                "Low"
-            ),
-            new todoItem(
-                "Finish Project Proposal",
-                "Complete the budget section and slide deck for the Q3 planning meeting.",
-                "2026-06-21",
-                "High"
-            ),
-            new todoItem(
-                "Gym Session",
-                "Leg day workout followed by 20 minutes of steady-state cardio.",
-                "2026-06-20",
-                "Medium"
-            ),
-            new todoItem(
-                "Read 2 Chapters",
-                "Continue reading 'Clean Code'. Focus on the naming conventions section.",
-                "2026-06-24",
-                "Low"
-            ),
-            new todoItem(
-                "Pay Electricity Bill",
-                "Log into the utility portal and pay before midnight to avoid late fees.",
-                "2026-06-23",
-                "High"
-            ),
-            new todoItem(
-                "Water Houseplants",
-                "Check the soil moisture of the monstera and snake plant before watering.",
-                "2026-06-21",
-                "Low"
-            ),
-            new todoItem(
-                "Review Pull Requests",
-                "Go through the team's open PRs on GitHub and leave feedback on the auth module.",
-                "2026-06-22",
-                "Medium"
-            ),
-            new todoItem(
-                "Prep Weekly Meals",
-                "Cook brown rice, roast vegetables, and grill chicken for Monday-Friday lunches.",
-                "2026-06-21",
-                "Medium"
-            ),
+        // make this.projects a list of objects and then be able
+        // to add new objects to any of the different project lists
+        this.projects = [
+            {
+                name: "Home",
+                todoItems: [
+                    new todoItem(
+                        "Buy Groceries",
+                        "Pick up milk, eggs, whole wheat bread, chicken breasts, and avocados.",
+                        "2026-06-22",
+                        "High"
+                    ),
+                    new todoItem(
+                        "Schedule Dental Appointment",
+                        "Call Dr. Smith's office for the routine 6-month cleaning and checkup.",
+                        "2026-06-25",
+                        "Medium"
+                    ),
+                    new todoItem(
+                        "Car Oil Change",
+                        "Take the car to the local service center. Check tire pressure too.",
+                        "2026-07-02",
+                        "Low"
+                    ),
+                    new todoItem(
+                        "Finish Project Proposal",
+                        "Complete the budget section and slide deck for the Q3 planning meeting.",
+                        "2026-06-21",
+                        "High"
+                    ),
+                    new todoItem(
+                        "Gym Session",
+                        "Leg day workout followed by 20 minutes of steady-state cardio.",
+                        "2026-06-20",
+                        "Medium"
+                    ),
+                    new todoItem(
+                        "Read 2 Chapters",
+                        "Continue reading 'Clean Code'. Focus on the naming conventions section.",
+                        "2026-06-24",
+                        "Low"
+                    ),
+                    new todoItem(
+                        "Pay Electricity Bill",
+                        "Log into the utility portal and pay before midnight to avoid late fees.",
+                        "2026-06-23",
+                        "High"
+                    ),
+                    new todoItem(
+                        "Water Houseplants",
+                        "Check the soil moisture of the monstera and snake plant before watering.",
+                        "2026-06-21",
+                        "Low"
+                    ),
+                    new todoItem(
+                        "Review Pull Requests",
+                        "Go through the team's open PRs on GitHub and leave feedback on the auth module.",
+                        "2026-06-22",
+                        "Medium"
+                    ),
+                    new todoItem(
+                        "Prep Weekly Meals",
+                        "Cook brown rice, roast vegetables, and grill chicken for Monday-Friday lunches.",
+                        "2026-06-21",
+                        "Medium"
+                    ),
+                ]
+            }
         ];
     }
     addProject (projectName) {
-        this.projects.push(projectName);
+        this.projects.push(
+            {
+                name: projectName,
+                todoItems: [],
+            }
+        );
     }
-    addTodoItems () {
+    addTodoItems (page) {
         const newTodoItem = new todoItem(DOM.titleInput.value, DOM.descInput.value, DOM.dueDate.value, DOM.priority.value);
         DOM.form.reset();
         DOM.modal.close();
-        this.todoItems.push(newTodoItem);
+        if (this.projects.page.name === page) {
+            this.projects.page.todoItems.push(newTodoItem);
+        } else {
+            console.error("ERROR: Page name does not match (ln94, todoListClass.js)");
+        }
     }
-    removeTodoItem (objectID) {
-        for (let i = 0; i < this.todoItems.length; i++) {
-            if (this.todoItems[i].id === objectID) {
-                this.todoItems.splice(i, 1);
+    removeTodoItem (objectID, page) {
+        for (let i = 0; i < this.projects.page.todoItems.length; i++) {
+            if (this.projects.page.todoItems[i].id === objectID) {
+                this.projects.page.todoItems[i].splice(i, 1);
             }
         }
     }
+    /*
     checkTodoItem (id, checked) {
         for (let i = 0; i < this.todoItems.length; i++) {
             if (this.todoItems[i].id === id && checked === true) {
@@ -95,15 +111,16 @@ export class todoListClass {
 
         }
     }
+     */
     setNewPage (page) {
         this.page = page;
     }
     openPage () {
         if (this.page === "Home") {
-            myDOMHandler.updateContent();
+            myDOMHandler.updateContent("Home");
         }
     }
     showTodoItems () {
-        return this.todoItems;
+        return this.projects;
     }
 }
