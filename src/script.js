@@ -3,15 +3,20 @@ import {todoListClass} from "./todoListClass.js";
 import {DOM} from "./DOMDictionary.js";
 import {todoItem} from "./todoItemClass.js";
 import {DOMHandler} from "./DOMHandlerClass.js";
+import {checkForWebStorage} from "./webStorage.js";
 
 export const myTodoList = new todoListClass();
 export const myDOMHandler = new DOMHandler();
+myTodoList.loadData();
 myTodoList.openPage();
 
+// WebStorageAPI : Local Storage
+// checkForWebStorage();
+
 // add test projects
-myTodoList.addProject("Daily");
-myTodoList.addProject("Work");
-myTodoList.addProject("Important");
+// myTodoList.addProject("Daily");
+// myTodoList.addProject("Work");
+// myTodoList.addProject("Important");
 myDOMHandler.updateSidebar();
 
 DOM.addTaskBtn.addEventListener("click", (e) => {

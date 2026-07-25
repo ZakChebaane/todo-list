@@ -7,6 +7,8 @@ export class todoListClass {
         this.page = "Home";
         // make this.projects a list of objects and then be able
         // to add new objects to any of the different project lists
+        // projects here is now just a backup because everything is saved in local storage now and then loaded
+        // into projects at the start
         this.projects = [
             {
                 name: "Home",
@@ -75,6 +77,10 @@ export class todoListClass {
             }
         ];
     }
+    loadData () {
+        //console.log(localStorage.getItem("Projects"));
+        this.projects = JSON.parse(localStorage.getItem("Projects"));
+    }
     addProject (projectName) {
         this.projects.push(
             {
@@ -82,6 +88,7 @@ export class todoListClass {
                 todoItems: [],
             }
         );
+        localStorage.setItem("Projects", JSON.stringify(myTodoList.getTodoItems(), null, " "));
     }
     removeProject (projectName) {
         for (let i = 0; i < this.projects.length; i++) {
@@ -92,6 +99,7 @@ export class todoListClass {
         myDOMHandler.updateSidebar();
         myTodoList.setNewPage("Home");
         myDOMHandler.updateContent(this.getPage());
+        localStorage.setItem("Projects", JSON.stringify(myTodoList.getTodoItems(), null, " "));
     }
     addTodoItems (page) {
         let pageNumber;
@@ -104,6 +112,7 @@ export class todoListClass {
         DOM.form.reset();
         DOM.modal.close();
         myTodoList.projects[pageNumber].todoItems.push(newTodoItem);
+        localStorage.setItem("Projects", JSON.stringify(myTodoList.getTodoItems(), null, " "));
     }
     removeTodoItem (objectID, page) {
         let pageNumber;
@@ -117,6 +126,8 @@ export class todoListClass {
                 myTodoList.projects[pageNumber].todoItems.splice(i, 1);
             }
         }
+        console.log(myTodoList.getTodoItems());
+        localStorage.setItem("Projects", JSON.stringify(myTodoList.getTodoItems(), null, " "));
     }
     checkTodoItem (id, checked, page) {
         let pageNumber;
@@ -132,16 +143,19 @@ export class todoListClass {
                 myTodoList.projects[pageNumber].todoItems[i].checklist = false;
             }
         }
+        localStorage.setItem("Projects", JSON.stringify(myTodoList.getTodoItems(), null, " "));
     }
     setNewPage (page) {
         this.page = page;
+        localStorage.setItem("Projects", JSON.stringify(myTodoList.getTodoItems(), null, " "));
     }
     openPage () {
         if (this.page === "Home") {
             myDOMHandler.updateContent("Home");
         }
+        localStorage.setItem("Projects", JSON.stringify(myTodoList.getTodoItems(), null, " "));
     }
-    showTodoItems () {
+    getTodoItems () {
         return this.projects;
     }
     getPage () {
