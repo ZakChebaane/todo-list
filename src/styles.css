@@ -189,3 +189,10 @@ dialog div {
 #projects li {
     margin-left: 20px;
 }
+.newProjectContainer {
+    display: flex;
+    justify-content: space-between;
+}
+.deleteProjectBtn:hover {
+    color: #d00707;
+}

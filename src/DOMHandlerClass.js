@@ -78,13 +78,28 @@ export class DOMHandler {
         DOM.projectsList.textContent = "";
         const tempProjects = myTodoList.projects;
         for (let i = 0; i < tempProjects.length; i++) {
-            const newProject = document.createElement("li");
+            const newProjectContainer = document.createElement("li");
+            const newProject = document.createElement("div");
+            const deleteProject = document.createElement("div");
+            deleteProject.textContent = "X";
             newProject.textContent = tempProjects[i].name;
-            DOM.projectsList.appendChild(newProject);
+            newProjectContainer.classList.add("newProjectContainer");
+            deleteProject.classList.add("deleteProjectBtn");
+            newProjectContainer.appendChild(newProject);
+            if (tempProjects[i].name !== "Home") {
+                newProjectContainer.appendChild(deleteProject);
+            }
+            DOM.projectsList.appendChild(newProjectContainer);
             newProject.addEventListener("click", (e) => {
                 myTodoList.setNewPage(tempProjects[i].name);
                 console.log(tempProjects[i].name);
                 myDOMHandler.updateContent(myTodoList.getPage());
+            });
+            deleteProject.addEventListener("click", (e) => {
+                const projectToRemove = e.target.parentElement.children[0].textContent;
+                if (projectToRemove !== "Home") {
+                    myTodoList.removeProject(projectToRemove);
+                }
             });
         }
     }
