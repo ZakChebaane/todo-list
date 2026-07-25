@@ -83,6 +83,16 @@ export class todoListClass {
             }
         );
     }
+    removeProject (projectName) {
+        for (let i = 0; i < this.projects.length; i++) {
+            if (this.projects[i].name === projectName) {
+                this.projects.splice(i, 1);
+            }
+        }
+        myDOMHandler.updateSidebar();
+        myTodoList.setNewPage("Home");
+        myDOMHandler.updateContent(this.getPage());
+    }
     addTodoItems (page) {
         let pageNumber;
         for (let i = 0; i < myTodoList.projects.length; i++) {
