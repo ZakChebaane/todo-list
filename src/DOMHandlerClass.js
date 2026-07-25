@@ -42,10 +42,6 @@ export class DOMHandler {
             divSplitter2.appendChild(deleteBtn);
             container.appendChild(divSplitter2);
             DOM.contents.appendChild(container);
-            // Select correct sidebar element
-            /*if (myTodoList.page === "Home") {
-                DOM.homeBtn.style.fontStyle = "italic"
-            }*/
             // check the right boxes
             if (object.checklist === true) {
                 checkbox.checked = true;
@@ -89,16 +85,22 @@ export class DOMHandler {
             if (tempProjects[i].name !== "Home") {
                 newProjectContainer.appendChild(deleteProject);
             }
+            // Select correct sidebar element
+            if (tempProjects[i].name === myTodoList.getPage()) {
+                newProject.style.fontStyle = "italic";
+                deleteProject.style.fontStyle = "italic";
+            }
             DOM.projectsList.appendChild(newProjectContainer);
             newProject.addEventListener("click", (e) => {
                 myTodoList.setNewPage(tempProjects[i].name);
-                console.log(tempProjects[i].name);
                 myDOMHandler.updateContent(myTodoList.getPage());
+                myDOMHandler.updateSidebar();
             });
             deleteProject.addEventListener("click", (e) => {
                 const projectToRemove = e.target.parentElement.children[0].textContent;
                 if (projectToRemove !== "Home") {
                     myTodoList.removeProject(projectToRemove);
+                    myDOMHandler.updateSidebar();
                 }
             });
         }
