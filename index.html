@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Todo List</title>
+<script defer src="main.js"></script></head>
+<body>
+    <div class="container">
+        <div class="title">// TO-DO<img id="todo-img" src="687b7afe76661c0b9207.svg" alt="todo IMG"></div>
+        <div class="sidebar">
+            <ul>
+                <li id="add-task"><img src="b3c0202af6298b600c8e.svg" alt="addTask">
+                    <div>Add Task</div>
+                </li>
+                <li id="projects">
+                    <div id="projectDiv">
+                        <img src="148344ec5e46fe2d604d.svg" alt="Projects">
+                        Projects
+                    </div>
+                    <ul id="projectsList"></ul>
+                </li>
+            </ul>
+            <button id="addProject">+</button>
+        </div>
+        <div id="content"></div>
+        <div class="footer">The Odin Project © Zak Chebaane</div>
+    </div>
+    <dialog id="todoModal">
+        <button id="closeTodo" class="closeTodo">X</button>
+        <form method="dialog" class="modalForm">
+            <div class="formBlocks">
+                <label for="name-todo">Title</label>
+                <input id="name-todo" type="text">
+            </div>
+            <div class="formBlocks">
+                <label for="desc-todo">Description</label>
+                <input id="desc-todo" type="text">
+            </div>
+            <div class="formBlocks">
+                <label for="dueDate-todo">Due Date</label>
+                <input id="dueDate-todo" type="text">
+            </div>
+            <div class="formBlocks">
+                <label for="priority-todo">Priority</label>
+                <input id="priority-todo" type="text">
+            </div>
+            <button id="submit-btn" type="submit">Add Task</button>
+        </form>
+    </dialog>
+    <dialog id="detailsModal">
+        <div id="detailsContainer"></div>
+    </dialog>
+    <dialog id="addProjectModal">
+        <button id="closeProjectModal" class="closeTodo">X</button>
+        <form id="addProjectForm" method="dialog" class="modalForm">
+            <div class="formBlocks">
+                <label for="addProject-name-todo">Project Name</label>
+                <input id="addProject-name-todo" type="text">
+            </div>
+            <button id="addProject-submit-btn" type="submit">Add New Project</button>
+        </form>
+    </dialog>
+</body>
+</html>
